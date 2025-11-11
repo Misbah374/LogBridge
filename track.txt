@@ -1,0 +1,1 @@
+FIELDS: Breakfast, Lunch, Dinner, Push-ups, Squats, Sit-ups, Quran(page), Salah
