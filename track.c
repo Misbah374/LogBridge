@@ -146,6 +146,12 @@ void addLog(){
     printf("Log saved successfully!\n");
 }
 
+void analysis(){
+    const char *python_command = "python -u \"analysis.py\"";
+    printf("Executing command:\n%s\n\n", python_command);
+    int result = system(python_command);
+}
+
 void viewLog(){
     char searchDate[14];
     printf("Enter date to see log (DD-MM-YYYY):");
@@ -199,7 +205,8 @@ int main() {
         printf("1. Add new log\n");
         printf("2. View existing log\n");
         printf("3. Add new Field\n");
-        printf("4. Exit the program\n");
+        printf("4. Data Analysis (Python script)\n");
+        printf("5. Exit the program\n");
         scanf("%d",&choice);
         switch (choice) {
             case 1:
@@ -212,11 +219,13 @@ int main() {
                 addField();
                 break;
             case 4:
-                printf("Exiting program...\n");
+                analysis();
+                printf("Running data analysis...\n");
+            case 5:
                 break;
             default:
                 printf("Invalid choice! Please select 1, 2, 3 or 4.\n");
             }
-    }while(choice!=4);
+    }while(choice!=5);
     return 0;
 }

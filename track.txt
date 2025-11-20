@@ -1,1 +1,25 @@
-FIELDS: Breakfast, Lunch, Dinner, Push-ups, Squats, Sit-ups, Quran(page), Salah
+FIELDS: Breakfast, Lunch, Dinner, Push-ups, Squats, Sit-ups, leetcode, Quran, Fajr, Dhuhar, Asr, Maghrib, Isha, Mulk
+------------------------
+Date       : 22-11-2025
+Breakfast  : sandwitch
+Lunch      : burger
+Dinner     : pizza
+Push-ups   : 3*5
+Squats     : 2*3
+Sit-ups    : 2*3
+leetcode   : 2
+Quran(page): 2
+Salah      : 2
+------------------------
+------------------------
+Date       : 23-11-2025
+Breakfast  : burger
+Lunch      : burger
+Dinner     : burger
+Push-ups   : 2*3
+Squats     : 3*3
+Sit-ups    : 4*3
+leetcode   : 2
+Quran(page): 2
+Salah      : 2
+------------------------
