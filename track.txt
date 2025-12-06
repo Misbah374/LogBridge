@@ -1,25 +1,225 @@
-FIELDS: Breakfast, Lunch, Dinner, Push-ups, Squats, Sit-ups, leetcode, Quran, Fajr, Dhuhar, Asr, Maghrib, Isha, Mulk
+FIELDS: Push-ups, Squats, Sit-ups, leetcode, Quran, Fajr, Dhuhar, Asr, Maghrib, Isha, Mulk
+------------------------
+Date     : 20-11-2025
+Push-ups : 0
+Squats   : 0
+Sit-ups  : 0
+leetcode : 0
+Quran    : 1
+Fajr     : Yes
+Dhuhar   : Yes
+Asr      : Yes
+Maghrib  : Yes
+Isha     : Yes
+Mulk     : No
+------------------------
+------------------------
+Date       : 21-11-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 5
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : No
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
 ------------------------
 Date       : 22-11-2025
-Breakfast  : sandwitch
-Lunch      : burger
-Dinner     : pizza
-Push-ups   : 3*5
-Squats     : 2*3
-Sit-ups    : 2*3
-leetcode   : 2
-Quran(page): 2
-Salah      : 2
+Push-ups   : 10
+Squats     : 0
+Sit-ups    : 5
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : No
+Asr        : No
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
 ------------------------
 ------------------------
 Date       : 23-11-2025
-Breakfast  : burger
-Lunch      : burger
-Dinner     : burger
-Push-ups   : 2*3
-Squats     : 3*3
-Sit-ups    : 4*3
-leetcode   : 2
-Quran(page): 2
-Salah      : 2
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 1
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 24-11-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 25-11-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 26-11-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 0
+Quran      : 0
+Fajr       : Kaza
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 27-11-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 28-11-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : No
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 29-11-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 1
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : No
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 30-11-2025
+Push-ups   : 10
+Squats     : 10
+Sit-ups    : 10
+leetcode   : 1
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 01-12-2025
+Push-ups   : 10
+Squats     : 10
+Sit-ups    : 10
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 02-12-2025
+Push-ups   : 10
+Squats     : 10
+Sit-ups    : 10
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : No
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 03-12-2025
+Push-ups   : 11
+Squats     : 10
+Sit-ups    : 10
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 04-12-2025
+Push-ups   : 10
+Squats     : 10
+Sit-ups    : 3
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : No
+------------------------
+------------------------
+Date       : 05-12-2025
+Push-ups   : 0
+Squats     : 0
+Sit-ups    : 0
+leetcode   : 0
+Quran      : 0
+Fajr       : Yes
+Dhuhar     : Yes
+Asr        : Yes
+Maghrib    : Yes
+Isha       : Yes
+Mulk       : Yes
 ------------------------

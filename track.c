@@ -146,8 +146,8 @@ void addLog(){
     printf("Log saved successfully!\n");
 }
 
-void analysis(){
-    const char *python_command = "python -u \"analysis.py\"";
+void analysis() {
+    const char *python_command = ".\\\\.venv\\\\Scripts\\\\python.exe -u analysis.py";
     printf("Executing command:\n%s\n\n", python_command);
     int result = system(python_command);
 }
@@ -222,6 +222,7 @@ int main() {
                 analysis();
                 printf("Running data analysis...\n");
             case 5:
+                printf("Thank you for using the Tracker...\n");
                 break;
             default:
                 printf("Invalid choice! Please select 1, 2, 3 or 4.\n");

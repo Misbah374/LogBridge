@@ -1,5 +1,9 @@
 import csv
 import re
+import math
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
 
 input_file = "track.txt"
 output_file = "output.csv"
@@ -71,49 +75,103 @@ Step12: End
 
 
 """
-DATA ANALYSIS PLAN (HIGH-LEVEL — NO CODE)
+DATA HANDLING RULES (SUMMARY)
 
-Category 1: Meals (string type)
---------------------------------
-Goal: Estimate protein/fat/carbs for each breakfast, lunch, and dinner.
+1. Missing values are replaced using a "worst-case default" strategy:
+      - For numeric categories (e.g., exercise, LeetCode reps):
+            Missing → 0 
+            (0 is the minimum realistic value a person can achieve)
+      - For binary categories (e.g., facepack, skincare):
+            Missing → "No"
 
-Two approaches:
-1. Use a nutrition API to fetch macro data for common foods.
-2. Create and maintain a local dataset of foods with macros.
-   - If a food is missing from dataset/API:
-        → ask user to manually enter macros once,
-        → store for future use.
+2. Purpose of this strategy:
+      - Avoids giving users artificially inflated performance.
+      - Ensures graphs remain continuous and predictable.
+      - Encourages users to fill missing days to avoid worst-case defaults.
 
-After macros are available:
-- Compute total protein/fat/carbs for each meal type per day.
-- Best visualizations:
-        • Line plot → shows daily trend over time
-        • Optional: stacked bar → visualize macro distribution in a meal
+3. Category Types:
+      - Category 1 (secure 3-value category):
+            Use only allowed values {1,2,3}; invalid → null; ignore null in plots.
+      - Category 2 (exercise/productivity numeric):
+            Treat all values as integers; missing → 0.
 
-Category 2: Exercise & Productivity (integer type)
---------------------------------------------------
-Goal: Track quantitative effort (reps, sets, duration, tasks completed).
+4. Visualization:
+      - Category 1 → bar chart (ignore nulls)
+      - Category 2 → line chart + optional weekly bar chart
 
-- Only numeric quantity matters.
-- Best visualization:
-        • Line plot → shows progress over time
-        • Optional: bar chart for weekly summaries
+5. Date ranges:
+      - Use fixed windows (7–10 days) instead of arbitrary ranges
+        to avoid bugs and ensure stable plotting behavior.
 
-Category 3: Skincare (boolean type)
------------------------------------
-Goal: Track consistency of routine (face-wash, moisturizer, sunscreen, etc.)
-
-- Boolean → did it or not.
-- Frequency is more important than intensity.
-
-Best visualizations:
-        • Pie chart → overall percentage usage of each item
-        • Bar chart → number of days each product was used
-        • Heatmap → monthly skincare consistency
-
-Purpose:
---------
-This comment block serves as a planning reference for the data science workflow.
-Actual implementation will come later.
 """
 
+def analyze_data():
+    # loading the data
+    dataset = pd.read_csv("output.csv");
+
+    # Analyzing numeric data
+    dataset["Date"] = pd.to_datetime(dataset["Date"], dayfirst=True)               # Convert date into datetime
+    numeric_cols = dataset.select_dtypes(include='number').columns
+    plt.figure(figsize=(12, 6))
+    markers = ['o', 's', 'D', '^', 'v', 'P', '*', 'X', '<', '>']             # unique marker list
+    offset_strength = 0.1              # tiny offset to avoid total overlap when values are all zeros
+    for i,col in enumerate(numeric_cols):
+        values = dataset[col].astype(float)
+        x = dataset["Date"]              # dates on x-axis
+        offset = i * offset_strength
+        adjusted_values = values + offset
+        plt.plot(
+            x,
+            adjusted_values,
+            marker=markers[i % len(markers)],   # unique marker
+            markersize=7,
+            linewidth=2,
+            label=col
+        )
+    plt.title("Daily Progress")
+    plt.xlabel("Date")
+    plt.ylabel("Values")
+    plt.grid(True)
+    plt.legend()
+    plt.xticks(rotation=45)  # Rotate dates for visibility
+    plt.tight_layout()
+    plt.show()
+
+    # Analyzing string data
+    string_cols = dataset.select_dtypes(include='object').columns
+    dataset[string_cols] = dataset[string_cols].apply(lambda col: col.str.strip().str.lower())
+    string_cols = [col for col in string_cols if col != "Date"]        # Removes the "Date" column since it is not a category to count.
+    # Number of subplots needed
+    n = len(string_cols)                 # Counts how many string columns you have.
+    # Create rows and columns for grid layout
+    cols = 2                                  # 2 columns looks neat
+    rows = math.ceil(n / cols)                # calculates required rows
+    fig, axes = plt.subplots(rows, cols, figsize=(12, 4 * rows))
+    axes = axes.flatten()  # Flatten for easy indexing
+    color_map = {
+        "yes": "green",
+        "no": "red",
+        "kaza": "yellow",
+    }
+    for i, col in enumerate(string_cols):
+        counts = dataset[col].value_counts(dropna=False)
+        categories = counts.index.tolist()
+        values = counts.values
+        x = np.arange(len(categories))        # convert categories to numeric positions
+        spacing = 1.0  
+        x = x * spacing
+        colors = [color_map.get(cat, "blue") for cat in categories]        # Assign colors (fallback to blue if category not in color_map)
+        bar_width = 0.5            # FIXED BAR WIDTH
+        axes[i].bar(x, values, color=colors, width=bar_width)
+        axes[i].set_title(col)
+        axes[i].set_ylabel("Count")
+        axes[i].set_xticks(x)
+        axes[i].set_xticklabels(categories, rotation=30, fontsize=9)
+        axes[i].set_xlim(-0.7, x[-1] + 0.7)         # Keeps bars visually fixed-width
+    # Hide unused subplot boxes (if any)
+    for j in range(i+1, len(axes)):
+        axes[j].set_visible(False)
+    plt.subplots_adjust(hspace=0.4, wspace=0.3, bottom=0.05,top=0.95)
+    plt.show()
+
+analyze_data();
