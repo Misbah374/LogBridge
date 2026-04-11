@@ -168,11 +168,11 @@ void viewLog(){
     int printing = 0;
     while(getline(&line, &len, fp) != -1){
         //check for the start of a log block
-        if(strncmp(line, "Date     : ",11) == 0){    //  Because "Date : " is exactly 11 characters long. Hum sirf itna hi compare karna chahte hain, date ko nahi.
+        if(strncmp(line, "Date       : ",13) == 0){    //  Because "Date : " is exactly 11 characters long. Hum sirf itna hi compare karna chahte hain, date ko nahi.
             // If already found one log, and new "Date" comes, break
             if (found) break;
             char actualDate[20];
-            sscanf(line, "Date     : %s", actualDate);
+            sscanf(line, "Date       : %s", actualDate);
             //check if this is the desired date
             if(strcmp(actualDate, searchDate) == 0){
                 found = 1;
