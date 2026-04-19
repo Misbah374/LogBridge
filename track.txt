@@ -168,3 +168,29 @@ Isha       : Yes
 Mulk       : No
 ------------------------
 ------------------------
+
+
+Date       : 22-04-2026
+fajr       : Yes
+dhuhar     : Yes
+asr        : Yes
+maghrib    : Yes
+isha       : Yes
+pushup     : 1
+squat      : 1
+leetcode   : 1
+------------------------
+
+
+------------------------
+Date       : 23-04-2026
+fajr       : Yes
+dhuhar     : Yes
+asr        : Yes
+maghrib    : Yes
+isha       : Yes
+pushup     : 7
+squat      : 6
+leetcode   : 1
+------------------------
+
