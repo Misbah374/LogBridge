@@ -3,15 +3,16 @@ const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
 const app = express();
-const PORT = 3000;
-
-// serve frontend
-app.use(express.static(path.join(__dirname, "web")));
 
 app.use(cors());
 
 // middleware to read JSON
 app.use(express.json());
+
+// serve frontend
+app.use(express.static(path.join(__dirname, "web")));
+
+const PORT = 3000;
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "web", "index.html"));

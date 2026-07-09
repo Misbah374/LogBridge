@@ -198,7 +198,7 @@ void viewLog(){
     // strncmp starting line check karta hai jaise kisi diary ke new page ki shuruaat.
 }
 
-void syncFromMobile() {
+/*void syncFromMobile() {
     FILE *src = fopen("track.txt", "r");
     FILE *dest = fopen("laptop_track.txt", "a");
 
@@ -226,7 +226,7 @@ void syncFromMobile() {
     fclose(dest);
 
     printf("SYNC_SUCCESS\n");
-}
+}*/
 
 int main() {
     int choice;
@@ -236,8 +236,7 @@ int main() {
         printf("2. View existing log\n");
         printf("3. Add new Field\n");
         printf("4. Data Analysis (Python script)\n");
-        printf("5. Sync from Mobile\n");
-        printf("6. Exit the program\n");
+        printf("5. Exit the program\n");
         scanf("%d",&choice);
         switch (choice) {
             case 1:
@@ -253,14 +252,11 @@ int main() {
                 analysis();
                 printf("Running data analysis...\n");
             case 5:
-                syncFromMobile();
-                break;
-            case 6:
                 printf("Thank you for using the Tracker...\n");
                 break;
             default:
                 printf("Invalid choice! Please select 1, 2, 3, 4 or 5.\n");
             }
-    }while(choice!=6);
+    }while(choice!=5);
     return 0;
 }
